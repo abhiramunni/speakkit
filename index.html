@@ -41,3 +41,46 @@ a{color:var(--terra)}
 #intro .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8a33d,#c9a227);border-radius:99px;animation:fill 3.4s .3s ease forwards}
 @keyframes fill{to{width:100%}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#intro .skip{margin-top:26px;background:none;border:1px solid rgba(246,234,210,.4);color:#f6ead2;border-radius:99px;padding:9px 20px;font-size:13px;letter-spacing:.06em;opacity:0;animation:rise .8s .9s ease forwards}
+#intro .skip:hover{background:rgba(246,234,210,.12)}
+#intro.quick .bar i{animation-duration:.9s}
+#intro.quick .micwrap{animation:none}
+
+/* ---------- coach ---------- */
+#coach{position:fixed;inset:0;z-index:190;background:rgba(20,13,7,.72);display:none;align-items:flex-end;justify-content:center;padding:18px}
+#coach.show{display:flex}
+.coachcard{background:var(--card);border-radius:22px;max-width:520px;width:100%;padding:26px 26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.coachcard .step{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--bronze);text-transform:uppercase}
+.coachcard h3{font-size:26px;margin:6px 0 8px}
+.coachcard p{color:var(--ink2);font-size:15px}
+.coachcard .row{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.dots{display:flex;gap:7px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#ddd0b8}
+.dots i.on{background:var(--bronze);width:26px;border-radius:99px}
+.btn{background:var(--ink);color:#fdf8ee;border:none;border-radius:99px;padding:12px 22px;font-weight:700;font-size:14px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(36,26,18,.25)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.amber{background:linear-gradient(135deg,#e8a33d,#c97b1e);color:#fff}
+.btn.terra{background:var(--terra);color:#fff}
+.btn.sm{padding:8px 15px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:100;background:rgba(250,245,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1120px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(150deg,#e8a33d,#b4552d);display:flex;align-items:center;justify-content:center;flex:none}
+.logo b{font-family:Fraunces,serif;font-size:23px;letter-spacing:.01em}
+.logo span{font-size:11px;color:var(--ink2);display:block;line-height:1;margin-top:1px;letter-spacing:.08em;text-transform:uppercase}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--ink2);text-decoration:none;font-size:13.5px;font-weight:600;padding:8px 11px;border-radius:99px}
+nav a:hover{background:var(--paper2);color:var(--ink)}
+.iconbtn{background:var(--card);border:1px solid var(--line);border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;flex:none}
+.iconbtn:hover{border-color:var(--bronze)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden}
+.hero .photo{position:relative;height:clamp(340px,52vw,480px);overflow:hidden}
+.hero .photo img{width:100%;height:100%;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,1%)}}
