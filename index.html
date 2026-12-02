@@ -831,3 +831,68 @@ $('prepStart').addEventListener('click', function(){
   $('prepState').textContent = 'Thinking time — one opening line, one example, one closing line.';
   prepId = setInterval(function(){
     prepLeft--;
+    $('prepRead').textContent = fmtPrep(Math.max(0,prepLeft));
+    if(prepLeft<=0){
+      clearInterval(prepId); prepId=null;
+      $('prepState').textContent = 'Time to speak! Press “Speak 1 minute” and go.';
+      toast('Prep done — your minute starts when you press speak.');
+    }
+  }, 1000);
+});
+$('speakOneMin').addEventListener('click', function(){
+  stopPrep();
+  timer.mode='down'; $('modeDown').classList.add('on'); $('modeUp').classList.remove('on');
+  timer.target = 60;
+  document.querySelectorAll('.preset').forEach(function(p){ p.classList.remove('on'); });
+  resetTimer(); startTimer();
+  var el = $('stage'); if(el && el.scrollIntoView) { try{ el.scrollIntoView({behavior:'smooth'}); }catch(e){} }
+  setTimerState('One minute on: “'+TOPICS[curCat][curTopicIdx]+'” — go!');
+});
+
+/* ---------- library ---------- */
+var openSpeechId = null;
+function renderLibrary(){
+  var g = $('speechGrid'); g.innerHTML = '';
+  if(!state.speeches.length){
+    g.innerHTML = '<div class="empty" style="grid-column:1/-1">No speeches yet — add your first one below.</div>';
+    return;
+  }
+  state.speeches.forEach(function(sp){
+    var w = wordsOf(sp.text);
+    var card = document.createElement('div');
+    card.className = 'speechcard';
+    card.innerHTML = '<h3>'+esc(sp.title)+'</h3>' +
+      '<div class="excerpt">'+esc(sp.text)+'</div>' +
+      '<div class="nums"><span><b>'+w+'</b> words</span><span>about <b>'+fmtMinSec(estSecs(w,130))+'</b></span><span>target <b>'+sp.target+' min</b></span><span><b>'+(sp.practices?sp.practices.length:0)+'</b> practices</span></div>' +
+      '<div class="acts"><button class="mini-btn" type="button" data-act="open">Open</button>' +
+      '<button class="mini-btn" type="button" data-act="practice">Practise</button>' +
+      (sp.sample?'<span class="pill gold">Sample</span>':'') + '</div>';
+    card.querySelector('[data-act="open"]').addEventListener('click', function(){ openDrawer(sp.id); });
+    card.querySelector('[data-act="practice"]').addEventListener('click', function(){
+      $('speechText').value = sp.text; updateWordCount();
+      timer.target = sp.target*60;
+      document.querySelectorAll('.preset').forEach(function(p){ p.classList.toggle('on', parseInt(p.getAttribute('data-min'),10)===sp.target); });
+      resetTimer(); startTimer();
+      var el = $('stage'); if(el && el.scrollIntoView){ try{ el.scrollIntoView({behavior:'smooth'}); }catch(e){} }
+    });
+    g.appendChild(card);
+  });
+}
+function openDrawer(id){
+  var sp = null; state.speeches.forEach(function(s){ if(s.id===id) sp=s; });
+  if(!sp) return;
+  openSpeechId = id;
+  $('drawerTitle').textContent = sp.title;
+  var w = wordsOf(sp.text);
+  $('drawerMeta').textContent = w + ' words · about ' + fmtMinSec(estSecs(w,130)) + ' at 130 wpm · target ' + sp.target + ' min';
+  $('drawerText').textContent = sp.text;
+  var log = $('drawerLog'); log.innerHTML = '';
+  if(!sp.practices || !sp.practices.length){ log.innerHTML = '<div class="empty">No practice runs logged for this speech yet.</div>'; }
+  else sp.practices.slice().reverse().forEach(function(p){
+    var d = document.createElement('div'); d.className='logline';
+    d.innerHTML = '<span>'+esc(p.date)+'</span><span><b>'+fmtClock(p.secs)+'</b> · '+p.fillers+' fillers</span>';
+    log.appendChild(d);
+  });
+  $('drawer').classList.add('show');
+}
+$('drawerClose').addEventListener('click', function(){ $('drawer').classList.remove('show'); });
