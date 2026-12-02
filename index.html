@@ -598,3 +598,25 @@ var QUIZ = [
   {q:'A pause is better than filling silence with “um”.',a:true,w:'True. A one-second pause sounds thoughtful. “Um” sounds like you are buying time — because you are.'}
 ];
 var GUIDES = [
+  {t:'Structure every talk: hook, points, close',b:'<b>Hook (15 seconds):</b> one line that makes people lean in — a question, a surprising fact, a tiny story.<ul><li><b>Points (the middle):</b> two or three points, each with one example. Never five — nobody remembers five.</li><li><b>Close (15 seconds):</b> repeat your one main idea and stop. Ending early beats trailing off.</li></ul>'},
+  {t:'Open strong: the first 15 seconds',b:'Audiences decide in seconds whether to listen. <b>Do not</b> open with “Good morning, my name is…” and an apology. <b>Do</b> open with a question, a number, or a one-line story. Write your opening line down, word for word, and rehearse it five times — it carries the whole talk.'},
+  {t:'Your voice: pace, pause, volume',b:'<ul><li><b>Pace:</b> aim for 130–150 words a minute. If the timer says you are ahead of your text, slow down.</li><li><b>Pause:</b> pause after important lines. Silence is a tool, not a mistake.</li><li><b>Volume:</b> speak to the back row. If you feel slightly too loud, you are probably just right.</li></ul>'},
+  {t:'Hands, eyes, feet: body language basics',b:'<ul><li><b>Eyes:</b> pick three friendly faces in different parts of the room and rotate between them.</li><li><b>Hands:</b> keep them free — no pen-clicking, no pocket-fiddling. Gesture to underline a point, then let them rest.</li><li><b>Feet:</b> plant them. Shifting side to side reads as nerves; standing still reads as confidence.</li></ul>'},
+  {t:'Handling nerves before you speak',b:'Nerves peak in the minute before you start, then fade once you are talking. <b>Before:</b> breathe in for 4, hold for 4, out for 6 — three rounds. <b>During:</b> plant your feet, find one friendly face, and say your rehearsed opening line. <b>After:</b> do not replay every stumble — audiences remember the message, not the wobble.'},
+  {t:'Answering questions without panicking',b:'<ul><li>Repeat the question back — it buys you thinking time and makes sure everyone heard it.</li><li>If you do not know, say so: “I don\u2019t know — I\u2019ll find out and tell you.” That builds more trust than a bluff.</li><li>Keep answers short. One point, one example, stop.</li></ul>'}
+];
+var SAMPLE_TEXT = 'Good morning, everyone. Thank you for being here, and thank you for giving me a few minutes of your time. My name is Arjun, and I am standing here today because six months ago I could not do this. I could not finish a sentence in front of a room without my voice shaking. So I made a deal with myself. One small talk every week, no matter how shaky. I practised in front of a mirror, then in front of my friends, then in front of strangers. Each time it got a little easier. Today I want to share the three small habits that changed everything for me. They are simple, they are free, and they work for anyone. If I can stand here, so can you. Let us begin.';
+
+function sampleState(){
+  return {
+    speeches:[{id:'sample',title:'My First Talk',target:2,text:SAMPLE_TEXT,sample:true,practices:[{date:'Dec 1, 2026',secs:64,fillers:4}]}],
+    sessions:[{date:'Dec 1, 2026',secs:64,fillers:4,title:'My First Talk'}],
+    challenge:[true,false,false,false,false,false,false],
+    scores:[{date:'Dec 1, 2026',vals:[3,3,2,4]}],
+    quizBest:0, quizDone:0,
+    visited:false, coachDone:false,
+    fillerBest:null
+  };
+}
+function load(){
+  try{ var raw = localStorage.getItem(LS_KEY); if(raw){ var s = JSON.parse(raw); if(s && s.speeches) return s; } }catch(e){}
