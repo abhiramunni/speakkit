@@ -620,3 +620,67 @@ function sampleState(){
 }
 function load(){
   try{ var raw = localStorage.getItem(LS_KEY); if(raw){ var s = JSON.parse(raw); if(s && s.speeches) return s; } }catch(e){}
+  return sampleState();
+}
+var state = load();
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+if(!state.visited){ save(); }
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function wordsOf(t){ var w = String(t||'').trim().split(/\s+/).filter(Boolean); return t && t.trim() ? w.length : 0; }
+function fmtClock(sec){ sec = Math.max(0, Math.round(sec)); var m = Math.floor(sec/60), s = sec%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+function fmtMinSec(sec){ var m = Math.floor(sec/60), s = Math.round(sec%60); if(s===60){ m+=1; s=0; } return m+' min '+s+' sec'; }
+function estSecs(words, wpm){ return words / wpm * 60; }
+function todayStr(){ var d = new Date(); var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return months[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear(); }
+var toastTimer = null;
+function toast(msg){ var t=$('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600); }
+
+/* ---------- intro ---------- */
+(function(){
+  var intro = $('intro');
+  var quick = !!state.visited;
+  if(quick) intro.classList.add('quick');
+  var done = false;
+  function hide(){
+    if(done) return; done = true;
+    intro.classList.add('hide');
+    state.visited = true; save();
+    setTimeout(function(){ intro.remove(); maybeCoach(); }, 700);
+  }
+  $('introSkip').addEventListener('click', hide);
+  intro.addEventListener('click', function(e){ if(e.target === intro) hide(); });
+  setTimeout(hide, quick ? 1400 : 4200);
+})();
+
+/* ---------- coach ---------- */
+var COACH = [
+  {t:'The stage is yours',x:'Set a target time, press start, and speak. The timer, your pace and your filler words are all tracked for you.'},
+  {t:'Stuck for something to say?',x:'Deal an impromptu topic, take 30 seconds to think, then speak for one minute. It is the fastest cure for freezing up.'},
+  {t:'Small steps, every day',x:'The 7-day challenge gives you one tiny speaking task a day. Tick them off and your streak ring fills up.'}
+];
+var coachIdx = 0;
+function maybeCoach(){
+  if(state.coachDone) return;
+  coachIdx = 0; renderCoach(); $('coach').classList.add('show');
+}
+function renderCoach(){
+  $('coachStep').textContent = 'Step ' + (coachIdx+1) + ' of 3';
+  $('coachTitle').textContent = COACH[coachIdx].t;
+  $('coachText').textContent = COACH[coachIdx].x;
+  var dots = document.querySelectorAll('#coach .dots i');
+  for(var i=0;i<dots.length;i++) dots[i].classList.toggle('on', i===coachIdx);
+  $('coachNext').textContent = coachIdx===2 ? 'Start speaking' : 'Next';
+}
+$('coachNext').addEventListener('click', function(){
+  if(coachIdx<2){ coachIdx++; renderCoach(); }
+  else { $('coach').classList.remove('show'); state.coachDone = true; save(); }
+});
+$('coachSkip').addEventListener('click', function(){ $('coach').classList.remove('show'); state.coachDone = true; save(); });
+$('tourBtn').addEventListener('click', function(){ coachIdx = 0; renderCoach(); $('coach').classList.add('show'); });
+
+/* ---------- timer ---------- */
+var timer = { mode:'up', target:120, elapsed:0, running:false, id:null, lastTick:0 };
+function timerDisplay(){
+  var show = timer.mode==='up' ? timer.elapsed : Math.max(0, timer.target - timer.elapsed);
+  $('timerRead').textContent = fmtClock(show);
