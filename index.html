@@ -1033,3 +1033,70 @@ function renderQuiz(){
         quizAns[i] = picked;
         card.classList.add('answered');
         var btns = opts.querySelectorAll('button');
+        btns.forEach(function(x){ x.disabled = true;});
+        if(picked===q.a){ b.classList.add('right');} else { b.classList.add('wrong'); btns[picked?1:0].classList.add('right');}
+        renderQuizScore();
+});
+      opts.appendChild(b);
+});
+    var why = document.createElement('div'); why.className='why'; why.textContent = q.w;
+    card.appendChild(opts); card.appendChild(why); box.appendChild(card);
+});
+  renderQuizScore();
+}
+function renderQuizScore(){
+  var done = quizAns.filter(function(a){ return a!==null;}).length;
+  var correct = 0;
+  quizAns.forEach(function(a,i){ if(a!==null && a===QUIZ[i].a) correct++;});
+  $('quizScore').textContent = correct + ' / 6';
+  if(done===6){
+    if(correct > state.quizBest){ state.quizBest = correct; save();}
+    $('quizNote').textContent = 'All six answered. Best score: ' + state.quizBest + ' / 6. ' + (correct===6? 'Perfect — you know more than most speakers.': correct>=4? 'Strong — the myths are losing their grip.': 'Worth a re-read of the guides — the myths are sticky.');
+} else {
+    $('quizNote').textContent = done + ' of 6 answered. Your best is ' + state.quizBest + ' / 6.';
+}
+}
+$('quizReset').addEventListener('click', function(){ quizAns = [null,null,null,null,null,null]; renderQuiz();});
+
+/* ---------- guides ---------- */
+function renderGuides(){
+  var g = $('guideGrid'); g.innerHTML = '';
+  GUIDES.forEach(function(gd){
+    var d = document.createElement('details'); d.className='guide';
+    d.innerHTML = '<summary><span>'+esc(gd.t)+'</span><span class="plus">+</span></summary><div class="body">'+gd.b+'</div>';
+    g.appendChild(d);
+});
+}
+
+/* ---------- settings ---------- */
+$('copySummary').addEventListener('click', function(){
+  var tot = 0, fil = 0;
+  state.sessions.forEach(function(s){ tot += s.secs||0; fil += s.fillers||0;});
+  var done = state.challenge.filter(Boolean).length;
+  var avg = state.scores.length? (state.scores[state.scores.length-1].vals.reduce(function(a,b){return a+b;},0)/4).toFixed(1): '—';
+  var txt = 'My SpeakKit summary\n' +
+    'Practice sessions: ' + state.sessions.length + ' (' + Math.round(tot/60) + ' min total, ' + fil + ' fillers counted)\n' +
+    'Speeches saved: ' + state.speeches.length + '\n' +
+    'Challenge: ' + done + ' of 7 days done\n' +
+    'Latest self-score average: ' + avg + ' / 5\n' +
+    'Quiz best: ' + state.quizBest + ' / 6';
+  function fallback(){
+    var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('Summary copied.');}catch(e){ toast('Copy failed — select the text and copy it manually.');}
+    ta.remove();
+}
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ toast('Summary copied to clipboard.');}, fallback);
+} else fallback();
+});
+$('removeSamples').addEventListener('click', function(){
+  var before = state.speeches.length;
+  state.speeches = state.speeches.filter(function(s){ return!s.sample;});
+  save(); renderLibrary();
+  toast(before===state.speeches.length? 'No sample speech to remove.': 'Sample speech removed.');
+});
+$('eraseAll').addEventListener('click', function(){
+  if(!window.confirm('Erase everything — speeches, sessions, challenge, scores? This cannot be undone.')) return;
+  try{ localStorage.removeItem(LS_KEY);}catch(e){}
+  state = sampleState(); state.visited = true; state.coachDone = true;
+  save();
