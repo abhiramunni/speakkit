@@ -257,3 +257,69 @@ input[type=range]{width:100%;accent-color:var(--bronze);height:6px}
 
 /* ---------- flatlay band ---------- */
 .band{position:relative;border-radius:22px;overflow:hidden;margin-top:44px;min-height:300px;display:flex;align-items:flex-end}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 30s ease-in-out infinite alternate}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,13,7,.78) 0%,rgba(20,13,7,.35) 60%,transparent 100%)}
+.band .in{position:relative;z-index:2;color:#fdf8ee;padding:30px;max-width:520px}
+.band h3{font-size:clamp(24px,4vw,32px);margin-bottom:8px}
+.band p{color:#f3e7cf;font-size:15px}
+
+/* ---------- settings/footer ---------- */
+.setrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+footer{border-top:1px solid var(--line);margin-top:52px;padding:26px 20px 40px;text-align:center;color:var(--ink2);font-size:13px}
+footer b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--dark);color:#f6ead2;padding:12px 20px;border-radius:99px;font-size:14px;font-weight:600;z-index:180;opacity:0;transition:all .35s ease;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.empty{color:var(--ink2);font-size:14px;padding:18px;text-align:center;border:1.5px dashed var(--line);border-radius:14px}
+.hidden{display:none!important}
+@media(max-width:640px){
+  nav{display:none}
+  .fgrid{grid-template-columns:repeat(2,1fr)}
+  .statrow{grid-template-columns:repeat(3,1fr)}
+  .timer{font-size:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div id="intro" role="dialog" aria-label="Welcome">
+  <div class="micwrap">
+    <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+    <div class="mic">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fffdf8" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="#fffdf8" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg>
+    </div>
+  </div>
+  <h1>SpeakKit</h1>
+  <p>Find your voice. Own the room.</p>
+  <div class="bar"><i></i></div>
+  <button class="skip" id="introSkip" type="button">Tap to skip</button>
+</div>
+
+<div id="coach" role="dialog" aria-label="Quick tour">
+  <div class="coachcard">
+    <div class="step" id="coachStep">Step 1 of 3</div>
+    <h3 id="coachTitle">The stage is yours</h3>
+    <p id="coachText">Set a target time, press start, and speak. The timer, your pace and your filler words are all tracked for you.</p>
+    <div class="row">
+      <div class="dots"><i class="on"></i><i></i><i></i></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn ghost sm" id="coachSkip" type="button">Skip tour</button>
+        <button class="btn amber sm" id="coachNext" type="button">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="hwrap">
+    <a class="logo" href="#top">
+      <span class="mark">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fffdf8" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="#fffdf8" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg>
+      </span>
+      <span><b>SpeakKit</b><span>Rehearsal studio</span></span>
+    </a>
+    <nav>
+      <a href="#stage">Stage</a><a href="#topics">Topics</a><a href="#library">Speeches</a><a href="#challenge">Challenge</a><a href="#guides">Guides</a>
+    </nav>
