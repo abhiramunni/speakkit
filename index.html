@@ -427,3 +427,46 @@ footer b{color:var(--ink)}
           <div class="prepnum" id="prepRead">0:30</div></div>
           <button class="btn amber" id="speakOneMin" type="button">Speak 1 minute</button>
         </div>
+        <div style="font-size:13px;color:#d8c3a0;margin-top:8px" id="prepState">Press “Start 30-sec prep” when you are ready to think.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="library">
+  <div class="sechead"><span class="num">03</span><h2>Your speeches</h2><span class="pill bronze">Saved on this device</span></div>
+  <p class="secsub">Keep the talks you are working on in one place. Each card shows its length, its time at a natural pace, and how many times you have practised it.</p>
+  <div class="libgrid" id="speechGrid"></div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="font-size:19px">Add a speech</h3>
+    <p style="font-size:13.5px;color:var(--ink2)">Give it a title, a target time, and the full text. SpeakKit counts the words and tells you how long it will run at 130 words a minute.</p>
+    <div class="formgrid">
+      <div class="field"><label for="newTitle">Title</label><input id="newTitle" type="text" placeholder="e.g. Welcome speech for the team offsite" maxlength="80"></div>
+      <div class="field"><label for="newTarget">Target time (minutes)</label>
+        <select id="newTarget"><option value="1">1 minute</option><option value="2" selected>2 minutes</option><option value="3">3 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option></select>
+      </div>
+      <div class="field full"><label for="newText">Speech text</label><textarea id="newText" rows="4" placeholder="Paste the full text of your speech here…"></textarea></div>
+    </div>
+    <div style="display:flex;gap:9px;margin-top:14px;flex-wrap:wrap">
+      <button class="btn amber" id="addSpeech" type="button">Save speech</button>
+      <span style="font-size:13.5px;color:var(--ink2);align-self:center" id="addHint"></span>
+    </div>
+  </div>
+</section>
+
+<section id="pace">
+  <div class="sechead"><span class="num">04</span><h2>Pace checker</h2><span class="pill gold">130 · 150 · 180 wpm</span></div>
+  <p class="secsub">Paste any text and see how long it takes to say out loud. A talk that reads in 4 minutes on paper will run about 5 minutes on stage — nerves speed most people up.</p>
+  <div class="pacegrid">
+    <div class="card">
+      <div class="field"><label for="paceText">Text to check</label>
+      <textarea id="paceText" rows="7" placeholder="Paste an email, a toast, a presentation script — anything you have to say out loud."></textarea></div>
+      <div class="wordline"><span><b id="paceWords">0 words</b></span><button class="mini-btn" id="paceClear" type="button">Clear</button></div>
+    </div>
+    <div class="card pacebars">
+      <h3 style="font-size:19px;margin-bottom:14px">How long will it take?</h3>
+      <div id="paceResults">
+        <div class="bar-row"><div class="top"><span>Conversational · 130 wpm</span><b id="pace130">0:00</b></div><div class="track"><i id="bar130" style="width:0%"></i></div><div class="note">The pace most audiences find easiest to follow.</div></div>
+        <div class="bar-row"><div class="top"><span>Brisk · 150 wpm</span><b id="pace150">0:00</b></div><div class="track"><i id="bar150" style="width:0%"></i></div><div class="note">Good for a high-energy update or a pitch.</div></div>
+        <div class="bar-row"><div class="top"><span>Fast · 180 wpm</span><b id="pace180">0:00</b></div><div class="track"><i id="bar180" style="width:0%"></i></div><div class="note">Faster than this and most listeners start losing words.</div></div>
+      </div>
