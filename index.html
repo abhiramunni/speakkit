@@ -754,3 +754,80 @@ function renderFillers(){
     b.addEventListener('click', function(){
       sessionFillers[f]++;
       b.querySelector('span').textContent = sessionFillers[f];
+      renderFillerSummary();
+    });
+    g.appendChild(b);
+  });
+  renderFillerSummary();
+}
+function fillerTotal(){ var t=0; FILLERS.forEach(function(f){ t+=sessionFillers[f]; }); return t; }
+function renderFillerSummary(){
+  $('fTotal').textContent = fillerTotal();
+  var mins = timer.elapsed/60;
+  $('fRate').textContent = mins>=0.08 ? (fillerTotal()/mins).toFixed(1) : '—';
+  $('fBest').textContent = state.fillerBest==null ? '—' : state.fillerBest + ' / min';
+}
+function logSession(secs, title){
+  var mins = Math.max(secs/60, 1/60);
+  var rate = fillerTotal()/mins;
+  if(state.fillerBest==null || rate < state.fillerBest) state.fillerBest = Math.round(rate*10)/10;
+  state.sessions.push({date: todayStr(), secs: Math.round(secs), fillers: fillerTotal(), title: title||'Practice run'});
+  save();
+  FILLERS.forEach(function(f){ sessionFillers[f]=0; });
+  renderFillers(); renderStats();
+}
+$('logSession').addEventListener('click', function(){
+  if(timer.elapsed < 5 && fillerTotal()===0){ toast('Speak for a few seconds first, then log the run.'); return; }
+  var f = fillerTotal(), e = timer.elapsed;
+  stopTimer();
+  logSession(e, 'Manual log');
+  toast('Practice run logged — ' + fmtClock(e) + ', ' + f + ' fillers.');
+  resetTimer();
+});
+$('clearText').addEventListener('click', function(){ $('speechText').value=''; updateWordCount(); timerDisplay(); });
+$('speechText').addEventListener('input', function(){ updateWordCount(); timerDisplay(); });
+function updateWordCount(){
+  var w = wordsOf($('speechText').value);
+  $('wordCount').textContent = w + (w===1?' word':' words');
+  $('wordTime').textContent = fmtMinSec(estSecs(w,130));
+}
+function renderStats(){
+  $('statSessions').textContent = state.sessions.length;
+  var tot = 0, fil = 0;
+  state.sessions.forEach(function(s){ tot += s.secs||0; fil += s.fillers||0; });
+  $('statTime').textContent = Math.round(tot/60) + ' min';
+  $('statFillers').textContent = fil;
+}
+
+/* ---------- topics ---------- */
+var curCat = 'Personal', curTopicIdx = 0, prepLeft = 30, prepId = null;
+function renderCatChips(){
+  var box = $('catChips'); box.innerHTML = '';
+  CATS.forEach(function(c){
+    var b = document.createElement('button');
+    b.type='button'; b.className='catchip'+(c===curCat?' on':''); b.textContent = c;
+    b.addEventListener('click', function(){ curCat=c; curTopicIdx=0; renderCatChips(); renderTopic(); });
+    box.appendChild(b);
+  });
+}
+function renderTopic(){
+  var list = TOPICS[curCat];
+  $('topicCat').textContent = curCat;
+  $('topicText').textContent = list[curTopicIdx];
+  $('topicCount').innerHTML = 'Topic <b>' + (curTopicIdx+1) + ' of 36</b> · ' + list.length + ' topics in this category';
+}
+$('dealTopic').addEventListener('click', function(){
+  var list = TOPICS[curCat];
+  var next = Math.floor(Math.random()*list.length);
+  if(list.length>1 && next===curTopicIdx) next = (next+1)%list.length;
+  curTopicIdx = next; renderTopic();
+  stopPrep();
+});
+function fmtPrep(s){ return Math.floor(s/60)+':'+(s%60<10?'0':'')+(s%60); }
+function stopPrep(){ clearInterval(prepId); prepId=null; prepLeft=30; $('prepRead').textContent='0:30'; $('prepState').textContent='Press “Start 30-sec prep” when you are ready to think.'; }
+$('prepStart').addEventListener('click', function(){
+  stopPrep(); prepLeft = 30;
+  $('prepRead').textContent = fmtPrep(prepLeft);
+  $('prepState').textContent = 'Thinking time — one opening line, one example, one closing line.';
+  prepId = setInterval(function(){
+    prepLeft--;
