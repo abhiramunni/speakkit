@@ -163,3 +163,49 @@ section{padding:44px 0 8px}
 .catchips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
 .catchip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600}
 .catchip.on{background:var(--ink);color:#fdf8ee;border-color:var(--ink)}
+.prepbox{background:var(--dark);color:#f6ead2;border-radius:16px;padding:16px 18px;margin-top:auto}
+.prepbox .prepnum{font-family:Fraunces,serif;font-size:38px;color:#f2c96b}
+.prepbox .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dealt{font-size:12.5px;color:var(--ink2);margin-top:10px}
+.dealt b{color:var(--ink)}
+
+/* ---------- library ---------- */
+.libgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.libgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.libgrid{grid-template-columns:1fr}}
+.speechcard{border:1.5px solid var(--line);border-radius:16px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:8px;transition:transform .15s,box-shadow .15s}
+.speechcard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.speechcard h3{font-size:19px}
+.speechcard .excerpt{font-size:13.5px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.speechcard .nums{display:flex;gap:14px;font-size:13px;color:var(--ink2);flex-wrap:wrap}
+.speechcard .nums b{color:var(--ink)}
+.speechcard .acts{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.mini-btn{border:1.5px solid var(--line);background:var(--paper);border-radius:99px;padding:7px 13px;font-size:13px;font-weight:600}
+.mini-btn:hover{border-color:var(--bronze)}
+.mini-btn.danger{color:var(--terra);border-color:#ecc9b8}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:640px){.formgrid{grid-template-columns:1fr}}
+.field label{display:block;font-size:12.5px;font-weight:700;margin-bottom:5px;letter-spacing:.02em}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:var(--amber)}
+.field.full{grid-column:1/-1}
+.drawer{position:fixed;inset:0;z-index:150;background:rgba(20,13,7,.6);display:none;align-items:flex-end;justify-content:center}
+.drawer.show{display:flex}
+.drawer .panel{background:var(--paper);width:100%;max-width:640px;max-height:86vh;overflow:auto;border-radius:24px 24px 0 0;padding:26px;animation:pop .3s ease}
+.drawer h3{font-size:26px;margin-bottom:4px}
+.drawer .fulltext{white-space:pre-wrap;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.logline{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:9px 2px;border-bottom:1px dashed var(--line)}
+.logline:last-child{border-bottom:none}
+
+/* ---------- pace ---------- */
+.pacegrid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+@media(max-width:860px){.pacegrid{grid-template-columns:1fr}}
+.pacebars .bar-row{margin-bottom:16px}
+.pacebars .bar-row .top{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px}
+.pacebars .bar-row .top b{font-family:Fraunces,serif;font-size:17px}
+.pacebars .track{height:12px;background:var(--paper2);border-radius:99px;overflow:hidden}
+.pacebars .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e8a33d,#b4552d)}
+.pacebars .note{font-size:12.5px;color:var(--ink2)}
+
+/* ---------- challenge ---------- */
+.track{display:flex;gap:0;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}
