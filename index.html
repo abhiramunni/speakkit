@@ -684,3 +684,73 @@ var timer = { mode:'up', target:120, elapsed:0, running:false, id:null, lastTick
 function timerDisplay(){
   var show = timer.mode==='up' ? timer.elapsed : Math.max(0, timer.target - timer.elapsed);
   $('timerRead').textContent = fmtClock(show);
+  var frac = timer.target>0 ? Math.min(1, timer.elapsed/timer.target) : 0;
+  $('timerBar').style.width = (frac*100).toFixed(1)+'%';
+  var w = wordsOf($('speechText').value);
+  if(timer.running && w>0){
+    var expectWord = Math.floor(timer.elapsed/60*130)+1;
+    $('paceHint').innerHTML = 'You should be near word <b>' + Math.min(expectWord, w) + ' of ' + w + '</b> at a natural pace. ' + (expectWord > w ? 'You have finished the text — keep going in your own words.' : 'If you are far ahead, slow down.');
+  } else if(w>0){
+    $('paceHint').innerHTML = 'Your text: <b>' + w + ' words</b> · about <b>' + fmtMinSec(estSecs(w,130)) + '</b> at 130 words a minute.';
+  } else {
+    $('paceHint').textContent = 'Paste your speech below and the pace line will track where you should be.';
+  }
+}
+function setTimerState(msg){ $('timerState').textContent = msg; }
+function tick(){
+  var now = Date.now();
+  var dt = (now - timer.lastTick)/1000; timer.lastTick = now;
+  timer.elapsed += dt;
+  if(timer.mode==='down' && timer.elapsed >= timer.target){
+    timer.elapsed = timer.target; stopTimer(); finishTimer(); return;
+  }
+  timerDisplay();
+}
+function startTimer(){
+  if(timer.running) return;
+  timer.running = true; timer.lastTick = Date.now();
+  timer.id = setInterval(tick, 200);
+  $('timerStart').disabled = true; $('timerPause').disabled = false;
+  setTimerState(timer.mode==='down' ? 'Counting down — speak now.' : 'Speaking… tap a filler button when you catch one.');
+  timerDisplay();
+}
+function stopTimer(){
+  timer.running = false; clearInterval(timer.id); timer.id = null;
+  $('timerStart').disabled = false; $('timerPause').disabled = true;
+}
+function finishTimer(){
+  setTimerState('Time! Well done — that run is in your log.');
+  logSession(timer.target, 'Timed run');
+  toast('Time! Your practice run was logged.');
+  renderStats();
+}
+function resetTimer(){
+  stopTimer(); timer.elapsed = 0; timerDisplay();
+  setTimerState('Ready when you are.');
+  $('timerStart').disabled = false;
+}
+$('timerStart').addEventListener('click', startTimer);
+$('timerPause').addEventListener('click', function(){ stopTimer(); setTimerState('Paused at ' + fmtClock(timer.mode==='up'?timer.elapsed:Math.max(0,timer.target-timer.elapsed)) + '. Press start to carry on.'); });
+$('timerReset').addEventListener('click', resetTimer);
+$('modeUp').addEventListener('click', function(){ timer.mode='up'; $('modeUp').classList.add('on'); $('modeDown').classList.remove('on'); resetTimer(); });
+$('modeDown').addEventListener('click', function(){ timer.mode='down'; $('modeDown').classList.add('on'); $('modeUp').classList.remove('on'); resetTimer(); });
+$('presets').addEventListener('click', function(e){
+  var b = e.target.closest('.preset'); if(!b) return;
+  document.querySelectorAll('.preset').forEach(function(p){ p.classList.remove('on'); });
+  b.classList.add('on');
+  timer.target = parseInt(b.getAttribute('data-min'),10)*60;
+  resetTimer();
+});
+
+/* ---------- filler counter ---------- */
+var sessionFillers = {};
+FILLERS.forEach(function(f){ sessionFillers[f]=0; });
+function renderFillers(){
+  var g = $('fillerGrid'); g.innerHTML = '';
+  FILLERS.forEach(function(f){
+    var b = document.createElement('button');
+    b.type='button'; b.className='fbtn'; b.setAttribute('data-f', f);
+    b.innerHTML = '<b>'+esc(f)+'</b><span>'+sessionFillers[f]+'</span>';
+    b.addEventListener('click', function(){
+      sessionFillers[f]++;
+      b.querySelector('span').textContent = sessionFillers[f];
