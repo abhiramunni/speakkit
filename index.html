@@ -519,3 +519,57 @@ footer b{color:var(--ink)}
 </section>
 
 <div class="band">
+  <img src="speakkit-flatlay.webp" alt="Speech cue cards, a microphone and a glass of water on a wooden desk" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22800%22><rect width=%221200%22 height=%22800%22 fill=%22%232b1e13%22/><text x=%22600%22 y=%22400%22 font-family=%22Georgia%22 font-size=%2242%22 fill=%22%23e8a33d%22 text-anchor=%22middle%22>SpeakKit — cue cards and a microphone</text></svg>'">
+  <div class="in">
+    <h3>Good speeches are built on paper, then practised out loud.</h3>
+    <p>Write it, time it, say it, score it. That loop — four steps, ten minutes a day — is the whole secret. Everything in this app is just that loop, made easy.</p>
+  </div>
+</div>
+
+<section id="settings">
+  <div class="sechead"><span class="num">09</span><h2>Your data</h2></div>
+  <p class="secsub">Everything lives in this browser only. No account, no uploads, nothing leaves your device.</p>
+  <div class="card">
+    <div class="setrow">
+      <button class="btn" id="copySummary" type="button">Copy my speaking summary</button>
+      <button class="btn ghost" id="removeSamples" type="button">Remove sample speech</button>
+      <button class="btn ghost" id="eraseAll" type="button" style="color:var(--terra);border-color:#ecc9b8">Erase everything</button>
+    </div>
+    <div class="helper"><b>About the sample:</b> SpeakKit starts with one sample speech (“My First Talk”) so you can try every feature at once. Remove it when you are ready to add your own.</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b>SpeakKit</b> — a rehearsal studio that fits in your pocket.<br>
+  Built as a single file. Your speeches, scores and streaks never leave this device.<br>
+  Pace figures use the usual conversational range of 130–150 words a minute; they are estimates for practice, not a measurement of you.
+</footer>
+
+<div class="drawer" id="drawer" role="dialog" aria-label="Speech detail">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div><h3 id="drawerTitle">Speech</h3><div style="font-size:13.5px;color:var(--ink2)" id="drawerMeta"></div></div>
+      <button class="iconbtn" id="drawerClose" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="fulltext" id="drawerText"></div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <button class="btn amber sm" id="drawerPractice" type="button">Practise this speech</button>
+      <button class="btn ghost sm" id="drawerLoad" type="button">Load text into the stage</button>
+      <button class="btn ghost sm" id="drawerDelete" type="button" style="color:var(--terra);border-color:#ecc9b8">Delete speech</button>
+    </div>
+    <h4 style="font-size:15px;margin:18px 0 6px">Practice log</h4>
+    <div id="drawerLog"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* SpeakKit — single-file rehearsal studio. All state in localStorage key "speakkit-v1". */
+var LS_KEY = 'speakkit-v1';
+var FILLERS = ['Um','Uh','Like','You know','So','Basically'];
+var CATS = ['Personal','Opinion','Story','Work','Fun','Local flavour'];
+var TOPICS = {
+  'Personal':['The best meal you ever ate','A skill you wish you had learned as a child','Your first day in a new city','The person who taught you the most','A small habit that changed your life','Your favourite place to think'],
