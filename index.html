@@ -376,3 +376,54 @@ footer b{color:var(--ink)}
       <div class="statrow">
         <div class="stat"><b id="statSessions">0</b><span>practice sessions</span></div>
         <div class="stat"><b id="statTime">0 min</b><span>total speaking time</span></div>
+        <div class="stat"><b id="statFillers">0</b><span>fillers counted</span></div>
+      </div>
+    </div>
+
+    <div class="card fillers">
+      <h3>Filler-word counter</h3>
+      <p class="sub">Tap a button every time you catch yourself saying it. No judgement — the average speaker says “um” about 5 times a minute.</p>
+      <div class="fgrid" id="fillerGrid"></div>
+      <div class="fsummary">
+        <div class="mini"><b id="fTotal">0</b><span>fillers this session</span></div>
+        <div class="mini"><b id="fRate">—</b><span>per minute</span></div>
+        <div class="mini"><b id="fBest">—</b><span>best session</span></div>
+      </div>
+      <textarea class="speechtext" id="speechText" placeholder="Paste or type your speech here — word count and pace appear below. Try the sample speech from your library."></textarea>
+      <div class="wordline">
+        <span><b id="wordCount">0 words</b> · about <b id="wordTime">0 min 0 sec</b> at 130 words a minute</span>
+        <span>
+          <button class="mini-btn" id="clearText" type="button">Clear text</button>
+          <button class="mini-btn" id="logSession" type="button">Log this practice</button>
+        </span>
+      </div>
+      <div class="helper"><b>How the pace line works:</b> most people speak at 130–150 words a minute. While the timer runs, the line under it tells you which word of your text you should be near — if you are far ahead, slow down; if you are behind, pick up the pace.</div>
+    </div>
+  </div>
+</section>
+
+<section id="topics">
+  <div class="sechead"><span class="num">02</span><h2>Impromptu topics</h2><span class="pill terra">36 topics · 6 kinds</span></div>
+  <p class="secsub">Pick a category, deal a topic, take 30 seconds to think, then speak for one minute. Impromptu practice is the fastest way to stop freezing when someone asks you a question.</p>
+  <div class="catchips" id="catChips"></div>
+  <div class="topicdeck">
+    <div class="topiccard">
+      <div class="cat" id="topicCat">Personal</div>
+      <div class="big" id="topicText">The best meal you ever ate</div>
+      <div class="meta" id="topicMeta">Talk for one minute. Start with one sentence that makes people lean in.</div>
+      <div style="display:flex;gap:9px;margin-top:18px;flex-wrap:wrap">
+        <button class="btn amber" id="dealTopic" type="button">Deal me a topic</button>
+        <button class="btn ghost" id="prepStart" type="button">Start 30-sec prep</button>
+      </div>
+      <div class="dealt" id="topicCount">Topic 1 of 36 · 6 topics in this category</div>
+    </div>
+    <div class="topiccard" style="background:linear-gradient(160deg,#2b1e13,#1d140d);color:#f6ead2;border-color:#2b1e13">
+      <div class="cat" style="color:#f2c96b">Your prep clock</div>
+      <div class="big" style="font-size:clamp(20px,3vw,24px)">30 seconds to think.<br>Then one minute to speak.</div>
+      <p style="font-size:14px;color:#d8c3a0">Jot three quick points in your head: one opening line, one example, one closing line. That is a whole speech.</p>
+      <div class="prepbox">
+        <div class="row">
+          <div><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d8b56a;font-weight:800">Prep time left</div>
+          <div class="prepnum" id="prepRead">0:30</div></div>
+          <button class="btn amber" id="speakOneMin" type="button">Speak 1 minute</button>
+        </div>
