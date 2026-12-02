@@ -896,3 +896,71 @@ function openDrawer(id){
   $('drawer').classList.add('show');
 }
 $('drawerClose').addEventListener('click', function(){ $('drawer').classList.remove('show'); });
+$('drawer').addEventListener('click', function(e){ if(e.target===$('drawer')) $('drawer').classList.remove('show'); });
+$('drawerPractice').addEventListener('click', function(){
+  var sp = null; state.speeches.forEach(function(s){ if(s.id===openSpeechId) sp=s; });
+  if(!sp) return;
+  $('drawer').classList.remove('show');
+  $('speechText').value = sp.text; updateWordCount();
+  timer.target = sp.target*60;
+  document.querySelectorAll('.preset').forEach(function(p){ p.classList.toggle('on', parseInt(p.getAttribute('data-min'),10)===sp.target); });
+  resetTimer(); startTimer();
+  var el = $('stage'); if(el && el.scrollIntoView){ try{ el.scrollIntoView({behavior:'smooth'}); }catch(e){} }
+});
+$('drawerLoad').addEventListener('click', function(){
+  var sp = null; state.speeches.forEach(function(s){ if(s.id===openSpeechId) sp=s; });
+  if(!sp) return;
+  $('speechText').value = sp.text; updateWordCount(); timerDisplay();
+  $('drawer').classList.remove('show');
+  toast('Speech text loaded into the stage.');
+});
+$('drawerDelete').addEventListener('click', function(){
+  state.speeches = state.speeches.filter(function(s){ return s.id!==openSpeechId; });
+  save(); renderLibrary(); $('drawer').classList.remove('show');
+  toast('Speech deleted.');
+});
+$('addSpeech').addEventListener('click', function(){
+  var title = $('newTitle').value.trim();
+  var text = $('newText').value.trim();
+  if(!title){ $('addHint').textContent = 'Give your speech a title first.'; $('newTitle').focus(); return; }
+  if(wordsOf(text) < 10){ $('addHint').textContent = 'Add at least a few sentences of text — even a rough draft works.'; $('newText').focus(); return; }
+  state.speeches.push({id:'sp'+Date.now(), title:title, target:parseInt($('newTarget').value,10), text:text, practices:[]});
+  save(); renderLibrary();
+  $('newTitle').value=''; $('newText').value=''; $('addHint').textContent='';
+  toast('Speech saved to your library.');
+});
+$('newText').addEventListener('input', function(){
+  var w = wordsOf($('newText').value);
+  $('addHint').textContent = w>0 ? w+' words · about '+fmtMinSec(estSecs(w,130))+' at 130 wpm' : '';
+});
+
+/* ---------- pace checker ---------- */
+function renderPace(){
+  var w = wordsOf($('paceText').value);
+  $('paceWords').textContent = w + (w===1?' word':' words');
+  var caps = {130:600, 150:600, 180:600};
+  [130,150,180].forEach(function(r){
+    var secs = estSecs(w, r);
+    $('pace'+r).textContent = fmtClock(secs);
+    var pct = w===0 ? 0 : Math.min(100, secs/600*100);
+    $('bar'+r).style.width = pct.toFixed(1)+'%';
+  });
+}
+$('paceText').addEventListener('input', renderPace);
+$('paceClear').addEventListener('click', function(){ $('paceText').value=''; renderPace(); });
+
+/* ---------- challenge ---------- */
+function renderChallenge(){
+  var done = state.challenge.filter(Boolean).length;
+  $('streakCount').textContent = done + ' of 7';
+  var C = 138.2;
+  $('streakRing').setAttribute('stroke-dashoffset', (C*(1-done/7)).toFixed(1));
+  var track = $('challengeTrack'); track.innerHTML = '';
+  CHALLENGE.forEach(function(ch, i){
+    var d = document.createElement('div');
+    d.className = 'day' + (state.challenge[i] ? ' done' : '');
+    d.innerHTML = '<div class="dnum">DAY '+(i+1)+'</div><h4>'+esc(ch.t)+'</h4><p>'+esc(ch.d)+'</p>';
+    var b = document.createElement('button');
+    b.type='button'; b.className='mini-btn tick';
+    b.textContent = state.challenge[i] ? 'Done — tap to undo' : 'Mark done';
+    b.addEventListener('click', function(){
