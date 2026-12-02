@@ -77,4 +77,3 @@ localStorage, and a check for stray emoji or "undefined" in visible text.
 ## Licence
 
 MIT.
-Verified live 2 Dec 2026: intro, stage timer, topics, library, pace checker, challenge, quiz and guides all render.
