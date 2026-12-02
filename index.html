@@ -323,3 +323,56 @@ footer b{color:var(--ink)}
     <nav>
       <a href="#stage">Stage</a><a href="#topics">Topics</a><a href="#library">Speeches</a><a href="#challenge">Challenge</a><a href="#guides">Guides</a>
     </nav>
+    <button class="iconbtn" id="tourBtn" type="button" title="Replay the quick tour" aria-label="Replay the quick tour">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#241a12" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.8.35-1.1.8-1.1 1.6"/><circle cx="12" cy="17" r=".6" fill="#241a12"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="photo">
+    <img src="speakkit-hero.webp" alt="A speaker at a wooden podium on a warmly lit stage" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22800%22><rect width=%221200%22 height=%22800%22 fill=%22%232b1e13%22/><text x=%22600%22 y=%22400%22 font-family=%22Georgia%22 font-size=%2242%22 fill=%22%23e8a33d%22 text-anchor=%22middle%22>SpeakKit — Find your voice</text></svg>'">
+  </div>
+  <div class="copy">
+    <div class="kicker">Public speaking, practised daily</div>
+    <h1>Find your voice.<br>Own the room.</h1>
+    <p>Most people are not bad speakers — they are under-rehearsed. SpeakKit gives you a stage, a timer, a filler-word counter and a new topic every day, so the next time it matters, you have already done it.</p>
+    <div class="chips">
+      <span class="chip">36 impromptu topics</span>
+      <span class="chip">7-day speaking challenge</span>
+      <span class="chip">Filler-word counter</span>
+      <span class="chip">No signup · stays on your device</span>
+    </div>
+  </div>
+</div>
+
+<main>
+<section id="stage">
+  <div class="sechead"><span class="num">01</span><h2>The stage</h2><span class="pill gold">Your rehearsal console</span></div>
+  <p class="secsub">Set a target time, press start, and speak out loud. The timer keeps you honest, the pace line tells you where you should be in your text, and every “um” gets counted — kindly.</p>
+  <div class="stagegrid">
+    <div class="console">
+      <div class="lbl">Speech timer</div>
+      <div class="modeseg" role="group" aria-label="Timer mode">
+        <button type="button" id="modeUp" class="on">Count up</button>
+        <button type="button" id="modeDown">Count down</button>
+      </div>
+      <div class="timer" id="timerRead">00:00</div>
+      <div class="timerstate" id="timerState">Ready when you are.</div>
+      <div class="progress"><i id="timerBar"></i></div>
+      <div class="tcontrols">
+        <button class="tbtn start" id="timerStart" type="button">Start speaking</button>
+        <button class="tbtn pause" id="timerPause" type="button" disabled>Pause</button>
+        <button class="tbtn reset" id="timerReset" type="button">Reset</button>
+      </div>
+      <div class="presets" id="presets">
+        <button class="preset" type="button" data-min="1">1 min</button>
+        <button class="preset on" type="button" data-min="2">2 min</button>
+        <button class="preset" type="button" data-min="3">3 min</button>
+        <button class="preset" type="button" data-min="5">5 min</button>
+        <button class="preset" type="button" data-min="10">10 min</button>
+      </div>
+      <div class="pacehint" id="paceHint">Paste your speech below and the pace line will track where you should be.</div>
+      <div class="statrow">
+        <div class="stat"><b id="statSessions">0</b><span>practice sessions</span></div>
+        <div class="stat"><b id="statTime">0 min</b><span>total speaking time</span></div>
