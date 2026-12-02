@@ -1100,3 +1100,17 @@ $('eraseAll').addEventListener('click', function(){
   try{ localStorage.removeItem(LS_KEY);}catch(e){}
   state = sampleState(); state.visited = true; state.coachDone = true;
   save();
+  renderAll();
+  toast('All data erased. Fresh start.');
+});
+
+/* ---------- init ---------- */
+function renderAll(){
+  renderFillers(); renderStats(); renderCatChips(); renderTopic();
+  renderLibrary(); renderPace(); renderChallenge(); renderScoreSliders(); renderScores();
+  renderQuiz(); renderGuides(); updateWordCount(); timerDisplay();
+}
+renderAll();
+</script>
+</body>
+</html>
